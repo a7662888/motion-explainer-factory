@@ -76,7 +76,9 @@ npm run dev   # 開啟即時視覺預覽工作台（Remotion Studio）
    - 若目標開啟 YouTube 片中插播廣告（mid-roll），成片長度須超過 **8 分鐘（480 秒）**。
 3. **配音自動校閱不可省**：
    - TTS 模型常把年份（如「2000 年」）、英文縮寫或破音字唸錯；務必在渲染前跑 `scripts/audit_voiceover.py`（本機 `faster-whisper`），只重配被標記異常的單一拍點即可省時省額度。
-4. **資安、隱私與法規紅線**：
+4. **開算前 6 大品質關卡（避免簡報感與常見視覺錯誤）**：
+   - 完整清單見 [`docs/ANTI_PITFALL_QA_CHECKLIST.md`](./docs/ANTI_PITFALL_QA_CHECKLIST.md)，並於渲染前執行 `python scripts/pre_render_qa_gate.py --selftest`（含讀音字典、OSM 真實路網 `<= 3.5` 誤差、Three.js 3D 結構、論文螢光筆像素框與 Whisper 時間同步、雙側中英文對稱標註、純黑 `#080B10` 無框連續轉場）。
+5. **資安、隱私與法規紅線**：
    - **API 金鑰與 OAuth Token 絕對不要 commit 進 git**（使用 `.env` 或作業系統環境變數）。
    - **不要繞過網站 CAPTCHA**：若網站擋爬蟲，改用官方公開 API 或人工擷取。
    - **先不公開（Unlisted）再公開**：自動化上傳一律預設 `unlisted` 或 `private`，人工完整播完確認無誤後再手動切換公開。

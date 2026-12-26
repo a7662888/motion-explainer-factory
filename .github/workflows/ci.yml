@@ -14,4 +14,5 @@ jobs:
           python-version: "3.12"
       - run: pip install Pillow qrcode
       - run: python -m py_compile scripts/*.py
+      - run: python scripts/pre_render_qa_gate.py --selftest
       - run: python scripts/compile_motion_plan.py --script examples/demo-topic/script.json --out /tmp/motion_plan.json
