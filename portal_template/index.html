@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>知識型影音預覽與電子報入口站（通用範本）</title>
+  <style>
+    :root { --bg:#07080B; --card:#11131A; --ink:#F8FAFC; --muted:#94A3B8; --accent:#F97316; --border:#1E293B; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Noto Sans TC",-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; padding:36px 20px; }
+    .wrap { max-width:1040px; margin:0 auto; }
+    h1 { font-size:36px; font-weight:900; margin-bottom:10px; }
+    .sub { color:var(--muted); margin-bottom:28px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px; margin-bottom:40px; }
+    .card { background:var(--card); border:1.5px solid var(--border); border-radius:18px; padding:20px; display:flex; flex-direction:column; gap:10px; }
+    .tag { align-self:flex-start; background:rgba(249,115,22,0.16); color:var(--accent); font-size:12px; font-weight:800; padding:4px 10px; border-radius:999px; }
+    .btn { display:inline-block; background:var(--accent); color:#07080B; font-weight:900; text-decoration:none; padding:10px 16px; border-radius:10px; text-align:center; }
+    .nl { background:var(--card); border:1.5px solid var(--border); border-left:6px solid var(--accent); border-radius:18px; padding:24px; }
+    .nl input { padding:10px 14px; border-radius:10px; border:1px solid var(--border); background:#0B0D13; color:#FFF; width:260px; max-width:100%; margin-right:8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>你的知識型影音預覽中心</h1>
+    <p class="sub">修改 <code>portal_template/data/episodes.json</code> 即可推送到 GitHub Pages 展示你的長短片與每週電子報。</p>
+    <div id="grid" class="grid"></div>
+    <div class="nl">
+      <h2 style="margin-bottom:8px;">訂閱每週知識電子報</h2>
+      <p style="color:var(--muted);margin-bottom:14px;">將下方範例信箱改為你的收件信箱即可啟用零後端隱私友善訂閱。</p>
+      <form onsubmit="event.preventDefault();window.location.href='mailto:you@example.com?subject='+encodeURIComponent('[訂閱] 每週知識電子報')+'&body='+encodeURIComponent('我想訂閱每週電子報，信箱：'+document.getElementById('em').value);">
+        <input id="em" type="email" required placeholder="name@example.com" />
+        <button class="btn" type="submit" style="border:none;cursor:pointer;">一鍵訂閱</button>
+      </form>
+    </div>
+  </div>
+  <script>
+    fetch("./data/episodes.json").then(r=>r.json()).then(d=>{
+      document.getElementById("grid").innerHTML = (d.episodes||[]).map(ep=>`
+        <div class="card">
+          <span class="tag">${ep.type==="short"?"60秒短片":"深度長片"} · ${ep.duration}</span>
+          <h3>${ep.title}</h3>
+          <p style="color:#94A3B8;font-size:14px;">${ep.summary}</p>
+          <a class="btn" href="${ep.youtube_url}" target="_blank" rel="noopener">前往觀看 ↗</a>
+        </div>`).join("");
+    });
+  </script>
+</body>
+</html>

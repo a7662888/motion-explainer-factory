@@ -1,0 +1,17 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install Pillow qrcode
+      - run: python -m py_compile scripts/*.py
+      - run: python scripts/compile_motion_plan.py --script examples/demo-topic/script.json --out /tmp/motion_plan.json

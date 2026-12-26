@@ -1,0 +1,28 @@
+{
+  "title": "為什麼手機 GPS 導航離不開愛因斯坦相對論？",
+  "beats": [
+    {
+      "id": "s01",
+      "motion_scene": "SpatialJourney",
+      "headline": "為什麼手機導航離不開相對論？",
+      "text": "你每天打開手機地圖叫車、找餐廳時，其實都在默默使用愛因斯坦一百年前寫下的相對論公式。",
+      "scene_props": {
+        "regionLabel": "軌道原子鐘時間校正",
+        "subtitle": "GPS 衛星定位系統"
+      }
+    },
+    {
+      "id": "s02",
+      "motion_scene": "MechanismFlow",
+      "headline": "每天 +38 微秒的時間落差",
+      "text": "在兩萬公里高空，較弱的重力讓衛星原子鐘每天快 45 微秒，高速飛行則讓它慢 7 微秒，淨效應是每天快 38 微秒。",
+      "scene_props": {
+        "nodes": [
+          { "id": "n1", "label": "高空弱重力", "sublabel": "每天快 45 微秒", "alert": true },
+          { "id": "n2", "label": "高速繞行", "sublabel": "每天慢 7 微秒", "alert": false },
+          { "id": "n3", "label": "淨效應 +38 微秒", "sublabel": "不校正每日誤差 >10 公里", "alert": true }
+        ]
+      }
+    }
+  ]
+}

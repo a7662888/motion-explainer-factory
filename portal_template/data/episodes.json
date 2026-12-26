@@ -1,0 +1,13 @@
+{
+  "updated_at": "2026-01-01",
+  "episodes": [
+    {
+      "id": "demo-01-long",
+      "type": "longform",
+      "duration": "8:30",
+      "title": "為什麼手機 GPS 導航離不開愛因斯坦相對論？",
+      "summary": "以純黑程式動效、3D 空間運鏡與真實文獻聚光放大，8 分鐘講透衛星原子鐘的相對論校正。",
+      "youtube_url": "https://www.youtube.com/"
+    }
+  ]
+}
